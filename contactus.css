@@ -1,0 +1,281 @@
+/* ---------- Global Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Background ---------- */
+body {
+  color: #e6e9ef;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(145deg, #0b1b2a, #101c35);
+  overflow-x: hidden;
+  position: relative;
+  padding-top: 100px; /* header space */
+  padding-bottom: 70px; /* footer space */
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, rgba(0, 86, 179, 0.08), transparent 70%),
+              radial-gradient(circle at 40% 80%, rgba(0, 190, 210, 0.08), transparent 70%);
+  filter: blur(90px);
+  animation: softPulse 10s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes softPulse {
+  from { opacity: 0.5; transform: scale(1); }
+  to { opacity: 0.9; transform: scale(1.03); }
+}
+
+/* ---------- Header ---------- */
+.main-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 60px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(0, 170, 255, 0.2);
+  animation: headerDrop 0.6s cubic-bezier(.2,.9,.2,1) both;
+}
+
+/* subtle drop animation for header */
+@keyframes headerDrop {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.header-logo {
+  color: #00b8ff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 170, 255, 0.4);
+}
+
+/* ---------- Navbar (Animated) ---------- */
+/* container slide for nav for cohesive entrance */
+.main-header nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  animation: navSlideDown 0.45s cubic-bezier(.2,.9,.2,1) both;
+}
+@keyframes navSlideDown {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Base nav link style + entrance animation + glow pulse */
+/* NOTE: fade-in is faster (0.35s). glow pulse slowed to 4s. */
+.main-header nav a {
+  color: #00b8ff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 8px rgba(0, 184, 255, 0.3);
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: navFadeIn 0.35s ease forwards, navGlowPulse 4s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+}
+
+/* Staggered entrance - fade delay + glow offset */
+.main-header nav a:nth-child(1) { animation-delay: 0.06s, 0.5s; }
+.main-header nav a:nth-child(2) { animation-delay: 0.14s, 0.6s; }
+.main-header nav a:nth-child(3) { animation-delay: 0.22s, 0.7s; }
+.main-header nav a:nth-child(4) { animation-delay: 0.30s, 0.8s; }
+.main-header nav a:nth-child(5) { animation-delay: 0.38s, 0.9s; }
+/* add more nth-child rules if you have more links */
+
+/* fade-in keyframe (faster) */
+@keyframes navFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* slower, calming glow */
+@keyframes navGlowPulse {
+  0% { text-shadow: 0 0 6px rgba(0,184,255,0.22); }
+  50% { text-shadow: 0 0 18px rgba(0,184,255,0.46); }
+  100% { text-shadow: 0 0 6px rgba(0,184,255,0.22); }
+}
+
+/* Hover underline animation */
+.main-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(79,70,229,0.95), rgba(0,184,255,0.95));
+  border-radius: 3px;
+  transition: width 0.26s ease;
+  box-shadow: 0 4px 12px rgba(0,184,255,0.15);
+}
+
+.main-header nav a:hover::after {
+  width: 100%;
+}
+
+/* Hover glow & lift */
+.main-header nav a:hover {
+  color: #ffffff;
+  transform: translateY(-3px);
+  text-shadow: 0 0 12px rgba(0, 224, 255, 0.6);
+}
+
+/* Optional active link */
+.main-header nav a.active {
+  color: #ffffff;
+}
+.main-header nav a.active::after {
+  width: 100%;
+}
+
+/* ---------- Contact Section ---------- */
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 900px;
+  width: 90%;
+  background: rgba(0, 24, 48, 0.6);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  border: 1px solid rgba(0, 170, 255, 0.25);
+}
+
+/* ---------- Contact Form ---------- */
+.contact-form {
+  width: 55%;
+}
+
+.contact-form h2 {
+  color: #00b8ff;
+  margin-bottom: 10px;
+}
+
+.contact-form label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 5px;
+  color: #00e0ff;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #00b8ff;
+  border-radius: 5px;
+  background: rgba(0, 24, 48, 0.5);
+  color: #ffffff;
+}
+
+.contact-form button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background-color: #0056b3;
+}
+
+/* ---------- Contact Info ---------- */
+.contact-info {
+  width: 40%;
+  background-color: rgba(0, 24, 48, 0.6);
+  padding: 20px;
+  border-radius: 8px;
+  color: #ccefff;
+  border: 1px solid rgba(0, 170, 255, 0.25);
+}
+
+.contact-info h2 {
+  color: #00b8ff;
+  margin-bottom: 10px;
+}
+
+.contact-info a {
+  color: #00e0ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+.main-footer {
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  border-top: 1px solid rgba(0, 170, 255, 0.15);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .main-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 30px;
+  }
+
+  .main-header nav {
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 10px;
+  }
+
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-form,
+  .contact-info {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
+/* ---------- Reduced motion (accessibility) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  body::after { filter: blur(60px); }
+}

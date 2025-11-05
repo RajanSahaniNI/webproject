@@ -1,0 +1,298 @@
+/* ========== base reset & fonts ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Background ---------- */
+body {
+  color: #e6e9ef;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #0b1b2a, #101c35);
+  overflow-x: hidden;
+  position: relative;
+  /* entrance for main content */
+  animation: pageFade 0.8s ease both;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, rgba(0, 86, 179, 0.08), transparent 70%),
+              radial-gradient(circle at 40% 80%, rgba(0, 190, 210, 0.08), transparent 70%);
+  filter: blur(90px);
+  animation: softPulse 10s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes softPulse {
+  from { opacity: 0.5; transform: scale(1); }
+  to   { opacity: 0.9; transform: scale(1.03); }
+}
+
+/* ---------- Header ---------- */
+.main-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 60px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(0, 170, 255, 0.2);
+  transform-origin: top center;
+  animation: headerDrop 0.6s cubic-bezier(.2,.9,.2,1) both;
+}
+
+/* subtle drop */
+@keyframes headerDrop {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Logo with small float and glow */
+.header-logo {
+  color: #00b8ff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 170, 255, 0.4);
+  display: inline-block;
+  animation: logoFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes logoFloat {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- Navbar Styling ---------- */
+.main-header nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* nav links: entrance + hover underline + glow */
+.main-header nav a {
+  color: #00b8ff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  transition: color 0.25s ease, transform 0.18s ease;
+  text-shadow: 0 0 10px rgba(0, 170, 255, 0.4);
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-6px);
+  animation: navFadeIn 0.45s ease forwards;
+}
+
+/* stagger entrance for nav links */
+.main-header nav a:nth-child(1){ animation-delay: .15s; }
+.main-header nav a:nth-child(2){ animation-delay: .25s; }
+.main-header nav a:nth-child(3){ animation-delay: .35s; }
+
+@keyframes navFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* underline effect */
+.main-header nav a::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(79,70,229,0.9), rgba(0,184,255,0.9));
+  border-radius: 3px;
+  transition: width .28s ease;
+  transform-origin: left center;
+  box-shadow: 0 4px 12px rgba(0,184,255,0.12);
+}
+
+.main-header nav a:hover::after{ width: 100%; }
+.main-header nav a:hover{ color: #ffffff; transform: translateY(-2px); }
+
+/* ---------- Logout button ---------- */
+.logout-btn {
+  background-color: #339096;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 0.25s ease, transform 0.18s ease, box-shadow .18s ease;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(255,51,51,0.08);
+  transform-origin: center;
+  /* add micro-pulse */
+  animation: logoutPulse 3.5s ease-in-out infinite;
+}
+
+/* subtle pulsing shadow */
+@keyframes logoutPulse {
+  0%   { box-shadow: 0 6px 18px rgba(255,51,51,0.06); transform: translateY(0); }
+  50%  { box-shadow: 0 10px 28px rgba(255,51,51,0.12); transform: translateY(-2px); }
+  100% { box-shadow: 0 6px 18px rgba(255,51,51,0.06); transform: translateY(0); }
+}
+
+.logout-btn:hover {
+  background-color: #e60000;
+  transform: scale(1.03);
+}
+
+/* ---------- Main Section ---------- */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: 80px;
+  z-index: 1;
+}
+
+/* ---------- Dashboard Container (card) ---------- */
+.container {
+  width: 360px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 170, 255, 0.15);
+  border-radius: 16px;
+  padding: 40px 30px;
+  box-shadow: 0 0 25px rgba(0, 170, 255, 0.08);
+  transition: all 0.3s ease;
+  transform-origin: center;
+  opacity: 0;
+  transform: translateY(10px) scale(.995);
+  animation: cardPop 0.6s cubic-bezier(.2,.9,.2,1) forwards;
+  z-index: 2;
+}
+
+/* bring it up slightly on hover */
+.container:hover {
+  box-shadow: 0 0 35px rgba(0, 170, 255, 0.18);
+  transform: translateY(-4px) scale(1.002);
+}
+
+@keyframes cardPop {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  /* header slide-in */
+  opacity: 0;
+  transform: translateY(8px);
+  animation: headingIn .45s ease .2s forwards;
+}
+
+@keyframes headingIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container ul {
+  list-style: none;
+}
+
+/* list items staggered fade + tiny slide */
+.container ul li {
+  margin: 12px 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  animation: listItemIn .45s ease forwards;
+}
+
+/* stagger using nth-child */
+.container ul li:nth-child(1){ animation-delay: .35s; }
+.container ul li:nth-child(2){ animation-delay: .45s; }
+.container ul li:nth-child(3){ animation-delay: .55s; }
+.container ul li:nth-child(4){ animation-delay: .65s; }
+.container ul li:nth-child(5){ animation-delay: .75s; }
+
+@keyframes listItemIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* link appearance + hover gradient + subtle inner glow */
+.container ul li a {
+  display: block;
+  color: #00b8ff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: all 0.28s cubic-bezier(.2,.9,.2,1);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.03);
+}
+
+.container ul li a:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #4f46e5, #00b8ff);
+  box-shadow: 0 8px 18px rgba(0, 224, 255, 0.12);
+  transform: translateY(-3px);
+}
+
+/* ---------- Footer ---------- */
+.main-footer {
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  border-top: 1px solid rgba(0, 170, 255, 0.15);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: footerUp 0.5s ease .6s forwards;
+}
+
+@keyframes footerUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* small accessible focus styles */
+a:focus {
+  outline: 3px solid rgba(0,184,255,0.12);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ========== prefers-reduced-motion ========== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  body::after { filter: blur(60px); }
+}
+
+/* ========== minor responsiveness ========== */
+@media (max-width: 480px) {
+  .main-header { padding: 14px 20px; }
+  .container { width: calc(100% - 40px); padding: 28px 20px; }
+  .main-header nav { gap: 18px; }
+  .main-header nav a { font-size: 16px; }
+}
